@@ -15,7 +15,7 @@ export async function getPublishedTestimonials(): Promise<Testimonial[]> {
     const supabase = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
     const { data, error } = await supabase
       .from("testimonials")
-      .select("quote,name,role,source,rating")
+      .select("quote,name,role,source,rating,is_verified,website,created_at")
       .eq("is_published", true)
       .order("sort", { ascending: true })
       .order("created_at", { ascending: false });
@@ -26,6 +26,9 @@ export async function getPublishedTestimonials(): Promise<Testimonial[]> {
       role: r.role ?? undefined,
       source: r.source ?? undefined,
       rating: r.rating ?? undefined,
+      verified: r.is_verified === true,
+      website: r.website ?? undefined,
+      date: r.created_at ?? undefined,
     }));
     // Real reviews replace the development placeholder.
     return fromDb.length ? [...fromCode.filter((t) => !t.placeholder), ...fromDb] : fromCode;

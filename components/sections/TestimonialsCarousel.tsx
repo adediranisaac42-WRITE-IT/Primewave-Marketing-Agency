@@ -1,8 +1,16 @@
 "use client";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Quote, Star } from "lucide-react";
+import { BadgeCheck, ChevronLeft, ChevronRight, ExternalLink, Quote, Star } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { Testimonial } from "@/lib/data/testimonials";
+
+const reviewDate = (iso: string) => {
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? null : d.toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+};
+const siteLabel = (url: string) => {
+  try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return url; }
+};
 
 /** Rotating review carousel. The section shell (heading + "Leave a review") lives in Testimonials.tsx. */
 export function TestimonialsCarousel({ testimonials }: { testimonials: Testimonial[] }) {
@@ -36,8 +44,24 @@ export function TestimonialsCarousel({ testimonials }: { testimonials: Testimoni
                     {Array.from({ length: t.rating }).map((_, k) => <Star key={k} className="h-4 w-4 fill-accent text-accent" />)}
                   </div>
                 )}
-                <p className="font-semibold text-white">{t.name}</p>
-                {(t.role || t.source) && <p className="text-sm text-white/50">{[t.role, t.source].filter(Boolean).join(" · ")}</p>}
+                <p className="flex flex-wrap items-center justify-center gap-2 font-semibold text-white">
+                  {t.name}
+                  {t.verified && (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-300" title="We've confirmed this is a real Primewave client">
+                      <BadgeCheck className="h-3.5 w-3.5" />Verified client
+                    </span>
+                  )}
+                </p>
+                {(t.role || t.source || t.date) && (
+                  <p className="mt-1 text-sm text-white/50">
+                    {[t.role, t.source, t.date ? reviewDate(t.date) : null].filter(Boolean).join(" · ")}
+                  </p>
+                )}
+                {t.website && (
+                  <a href={t.website} target="_blank" rel="noopener noreferrer nofollow" className="mt-2 inline-flex items-center gap-1 text-sm text-accent hover:underline">
+                    {siteLabel(t.website)}<ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                )}
               </figcaption>
             </motion.figure>
           </AnimatePresence>

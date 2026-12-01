@@ -4,6 +4,9 @@ export type Testimonial = {
   role?: string;
   source?: string; // e.g. "Fiverr", "Google"
   rating?: number;
+  verified?: boolean; // admin-confirmed real client
+  website?: string; // client's site/store, linked from the review
+  date?: string; // ISO date the review was left
   placeholder?: boolean;
 };
 

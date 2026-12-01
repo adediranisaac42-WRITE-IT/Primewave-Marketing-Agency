@@ -24,6 +24,7 @@ export function ReviewForm() {
     const fd = new FormData(form);
     const raw = {
       name: String(fd.get("name") ?? ""), email: String(fd.get("email") ?? ""), business: String(fd.get("business") ?? ""),
+      website: String(fd.get("website") ?? ""),
       quote: String(fd.get("quote") ?? ""), rating, consent: fd.get("consent") === "on", company_fax: String(fd.get("company_fax") ?? ""),
     };
     const v = validateReview(raw);
@@ -102,7 +103,8 @@ export function ReviewForm() {
       <div className="mt-6 grid gap-6 md:grid-cols-2">
         <div><label htmlFor="name" className="label">Your name *</label><input {...field("name")} autoComplete="name" required /><Err name="name" /></div>
         <div><label htmlFor="email" className="label">Email address *</label><input {...field("email")} type="email" autoComplete="email" required /><Err name="email" /><p className="mt-1.5 text-xs text-muted">Never shown publicly.</p></div>
-        <div className="md:col-span-2"><label htmlFor="business" className="label">Business or store name</label><input {...field("business")} autoComplete="organization" placeholder="Shown under your name, e.g. Founder, Acme Store" /><Err name="business" /></div>
+        <div><label htmlFor="business" className="label">Business or store name</label><input {...field("business")} autoComplete="organization" placeholder="e.g. Founder, Acme Store" /><Err name="business" /></div>
+        <div><label htmlFor="website" className="label">Your website or store</label><input {...field("website")} inputMode="url" autoComplete="url" placeholder="yourstore.com" /><Err name="website" /><p className="mt-1.5 text-xs text-muted">Optional. Linked from your review so visitors can see the work.</p></div>
         <div className="md:col-span-2">
           <label htmlFor="quote" className="label">Your review *</label>
           <textarea {...field("quote")} rows={6} placeholder="What did we work on together, and how did it go?" required /><Err name="quote" />
@@ -111,7 +113,7 @@ export function ReviewForm() {
 
       <label className="mt-6 flex items-start gap-3 text-sm text-muted">
         <input type="checkbox" name="consent" className="mt-0.5 h-4 w-4 shrink-0 accent-[#1D6FF2]" aria-invalid={errors.consent ? true : undefined} />
-        <span>I agree that Primewave Marketing Agency can show my review, name and business name on its website. *</span>
+        <span>I agree that Primewave Marketing Agency can show my review, name, business name and website on its website. *</span>
       </label>
       {errors.consent && <p className="mt-1.5 text-sm text-red-600">{errors.consent}</p>}
 

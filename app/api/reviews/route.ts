@@ -43,6 +43,7 @@ export async function POST(req: Request) {
       quote: data.quote,
       name: data.name,
       role: data.business || null,
+      website: data.website || null,
       source: "Website",
       rating: data.rating,
       consent_on_file: data.consent,
