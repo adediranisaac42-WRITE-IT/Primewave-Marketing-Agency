@@ -25,6 +25,7 @@ export function Footer() {
           <h2 className="text-sm font-semibold uppercase tracking-widest text-white/40">Company</h2>
           <ul className="mt-5 space-y-3">
             {nav.map((n) => <li key={n.href}><Link href={n.href} className="text-white/70 transition-colors hover:text-white">{n.label}</Link></li>)}
+            <li><Link href="/review" className="text-white/70 transition-colors hover:text-white">Leave a Review</Link></li>
           </ul>
         </div>
         <div className="lg:col-span-3">
