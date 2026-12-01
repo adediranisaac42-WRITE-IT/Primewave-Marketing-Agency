@@ -10,9 +10,10 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@react-three/fiber": "^9.0.0",
     "@supabase/ssr": "^0.5.2",
     "@supabase/supabase-js": "^2.46.1",
-    "@react-three/fiber": "^9.0.0",
+    "@vercel/speed-insights": "^2.1.1",
     "framer-motion": "^11.11.17",
     "lenis": "^1.1.16",
     "lucide-react": "^0.460.0",
