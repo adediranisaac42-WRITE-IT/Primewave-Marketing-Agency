@@ -14,7 +14,7 @@ export const site = {
   contact: {
     email: "paul@primewavemarketing.agency" as string | null,
     ukPhone: "+44 7882 739370" as string | null,
-    whatsapp: "https://wa.me/447882739370" as string | null,
+    whatsapp: "https://wa.me/2348145650956" as string | null,
   },
   social: {
     tiktok: "https://www.tiktok.com/@ecompaul01" as string | null,
