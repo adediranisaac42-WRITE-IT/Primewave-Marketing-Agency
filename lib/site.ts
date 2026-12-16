@@ -13,7 +13,7 @@ export const site = {
   founder: { name: "Isaac Adediran", role: "Founder & CEO" },
   contact: {
     email: "paul@primewavemarketing.agency" as string | null,
-    ukPhone: "+44 7882 739370" as string | null,
+    ukPhone: "+234 814 565 0956" as string | null,
     whatsapp: "https://wa.me/2348145650956" as string | null,
   },
   social: {
