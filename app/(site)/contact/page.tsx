@@ -1,4 +1,4 @@
-import { Mail, MessageCircle, Phone, Globe2, CalendarCheck } from "lucide-react";
+import { Briefcase, Mail, MessageCircle, Phone, Globe2, CalendarCheck } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { Reveal } from "@/components/motion/Reveal";
@@ -41,6 +41,9 @@ export default function ContactPage() {
               )}
               {site.contact.whatsapp && (
                 <li><a href={site.contact.whatsapp} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 rounded-2xl border border-line bg-surface p-5 font-medium text-white hover:border-accent"><MessageCircle className="h-5 w-5 text-accent" />Chat on WhatsApp</a></li>
+              )}
+              {site.social.fiverr && (
+                <li><a href={site.social.fiverr} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 rounded-2xl border border-line bg-surface p-5 font-medium text-white hover:border-accent"><Briefcase className="h-5 w-5 text-accent" />Hire us on Fiverr</a></li>
               )}
               <li className="flex items-center gap-4 rounded-2xl border border-line bg-surface p-5 text-muted"><Globe2 className="h-5 w-5 text-accent" />Working with clients in the UK, US and internationally</li>
             </ul>
