@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, MessageCircle, Phone } from "lucide-react";
+import { Briefcase, Mail, MessageCircle, Phone } from "lucide-react";
 import { nav, site } from "@/lib/site";
 import { services } from "@/lib/data/services";
 import { Logo } from "@/components/ui/Logo";
@@ -46,6 +46,9 @@ export function Footer() {
             )}
             {site.contact.whatsapp && (
               <li><a href={site.contact.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-white"><MessageCircle className="h-4 w-4" />WhatsApp us</a></li>
+            )}
+            {site.social.fiverr && (
+              <li><a href={site.social.fiverr} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-white"><Briefcase className="h-4 w-4" />Hire us on Fiverr</a></li>
             )}
             <li><Link href="/contact" className="hover:text-white">Send an enquiry →</Link></li>
           </ul>
