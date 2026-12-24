@@ -42,7 +42,7 @@ export function MiniAudit() {
   return (
     <div className="rounded-3xl border border-slate-line bg-white p-8">
       <h2 className="text-2xl font-bold text-navy">Run a free mini audit</h2>
-      <p className="mt-2 text-slate-muted">Enter your website address. We'll run a quick automated check of the public page. It doesn't replace a full audit.</p>
+      <p className="mt-2 text-slate-muted">Enter your website address. We&apos;ll run a quick automated check of the public page. It doesn't replace a full audit.</p>
       <form onSubmit={run} className="mt-6 flex flex-col gap-3 sm:flex-row">
         <label className="sr-only" htmlFor="mini-audit-url">Website address</label>
         <input id="mini-audit-url" type="text" required value={url} onChange={(e) => setUrl(e.target.value)} placeholder="yourstore.com"
