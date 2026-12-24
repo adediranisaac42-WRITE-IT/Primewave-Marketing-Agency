@@ -53,6 +53,7 @@ export function Hero() {
             className="mt-10 flex flex-col gap-3 sm:flex-row"
           >
             <Button href="/services">Explore Our Services</Button>
+            <Button href="/audit" variant="secondary">Run a Free Audit</Button>
             <Button href="/contact" variant="secondary">Book a Consultation</Button>
           </motion.div>
 
