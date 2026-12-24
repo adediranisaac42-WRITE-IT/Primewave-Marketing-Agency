@@ -12,7 +12,7 @@ export function ServiceCard({ service, index }: { service: Service; index: numbe
   const rx = useSpring(useTransform(my, [0, 1], [4, -4]), { stiffness: 200, damping: 20 });
   const ry = useSpring(useTransform(mx, [0, 1], [-4, 4]), { stiffness: 200, damping: 20 });
   const bg = useTransform([mx, my], ([x, y]) =>
-    `radial-gradient(420px circle at ${(x as number) * 100}% ${(y as number) * 100}%, rgba(8,102,245,.10), transparent 60%)`
+    `radial-gradient(420px circle at ${(x as number) * 100}% ${(y as number) * 100}%, rgba(29,107,224,.10), transparent 60%)`
   );
 
   return (

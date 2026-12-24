@@ -6,11 +6,11 @@ const config: Config = {
     container: { center: true, padding: { DEFAULT: "1.25rem", md: "2rem" }, screens: { "2xl": "1280px" } },
     extend: {
       colors: {
-        navy: { DEFAULT: "#071A36", 950: "#040F21", 900: "#071A36", 800: "#0B2448" },
-        royal: { DEFAULT: "#0866F5", 600: "#0657D2" },
-        electric: { DEFAULT: "#00B8FF" },
+        navy: { DEFAULT: "#0B2A5B", 950: "#071D42", 900: "#0B2A5B", 800: "#123A76" },
+        royal: { DEFAULT: "#1D6BE0", 600: "#1758B8" },
+        electric: { DEFAULT: "#2FA7FF" },
         slate: { DEFAULT: "#17243A", ink: "#17243A", muted: "#5B6B82", line: "#E2E8F1" },
-        mist: { DEFAULT: "#F5F8FC" },
+        mist: { DEFAULT: "#EEF5FD" },
       },
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
@@ -18,12 +18,12 @@ const config: Config = {
       },
       letterSpacing: { tightest: "-0.04em" },
       boxShadow: {
-        card: "0 1px 2px rgba(7,26,54,.04), 0 12px 32px -12px rgba(7,26,54,.12)",
-        lift: "0 2px 4px rgba(7,26,54,.05), 0 24px 48px -16px rgba(8,102,245,.25)",
-        glow: "0 0 0 1px rgba(0,184,255,.25), 0 10px 40px -10px rgba(0,184,255,.45)",
+        card: "0 1px 2px rgba(11,42,91,.04), 0 12px 32px -12px rgba(11,42,91,.12)",
+        lift: "0 2px 4px rgba(11,42,91,.05), 0 24px 48px -16px rgba(29,107,224,.25)",
+        glow: "0 0 0 1px rgba(47,167,255,.25), 0 10px 40px -10px rgba(47,167,255,.45)",
       },
       backgroundImage: {
-        "brand-gradient": "linear-gradient(135deg,#0866F5 0%,#00B8FF 100%)",
+        "brand-gradient": "linear-gradient(135deg,#1D6BE0 0%,#2FA7FF 100%)",
         "grid-faint":
           "linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px)",
       },

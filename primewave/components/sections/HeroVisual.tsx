@@ -32,7 +32,7 @@ export function HeroVisual() {
       {/* Connection lines */}
       <svg className="absolute inset-0 h-full w-full" viewBox="0 0 500 400" fill="none">
         <defs>
-          <linearGradient id="ln" x1="0" x2="1"><stop stopColor="#0866F5" stopOpacity=".1" /><stop offset=".5" stopColor="#00B8FF" /><stop offset="1" stopColor="#0866F5" stopOpacity=".1" /></linearGradient>
+          <linearGradient id="ln" x1="0" x2="1"><stop stopColor="#1D6BE0" stopOpacity=".1" /><stop offset=".5" stopColor="#2FA7FF" /><stop offset="1" stopColor="#1D6BE0" stopOpacity=".1" /></linearGradient>
         </defs>
         {["M110 300 C 180 260, 200 220, 250 200", "M390 90 C 340 130, 300 170, 250 200", "M400 320 C 340 290, 300 240, 250 200"].map((d, i) => (
           <motion.path key={d} d={d} stroke="url(#ln)" strokeWidth="1.5" strokeDasharray="4 6"

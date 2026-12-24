@@ -39,7 +39,7 @@ export function Cursor() {
         aria-hidden
         className="pointer-events-none fixed left-0 top-0 z-[99] -translate-x-1/2 -translate-y-1/2 rounded-full border border-royal/50"
         style={{ x: rx, y: ry }}
-        animate={{ width: hover ? 52 : 30, height: hover ? 52 : 30, backgroundColor: hover ? "rgba(8,102,245,0.08)" : "rgba(8,102,245,0)" }}
+        animate={{ width: hover ? 52 : 30, height: hover ? 52 : 30, backgroundColor: hover ? "rgba(29,107,224,0.08)" : "rgba(29,107,224,0)" }}
         transition={{ duration: 0.25 }}
       />
     </>

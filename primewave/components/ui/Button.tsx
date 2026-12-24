@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 type Variant = "primary" | "secondary" | "ghost" | "light";
 
 const styles: Record<Variant, string> = {
-  primary: "bg-royal text-white shadow-[0_8px_24px_-8px_rgba(8,102,245,.6)] hover:bg-royal-600",
+  primary: "bg-royal text-white shadow-[0_8px_24px_-8px_rgba(29,107,224,.6)] hover:bg-royal-600",
   secondary: "border border-white/20 text-white hover:border-white/40 hover:bg-white/5",
   ghost: "border border-slate-line text-slate-ink hover:border-royal hover:text-royal",
   light: "bg-white text-navy hover:bg-mist",

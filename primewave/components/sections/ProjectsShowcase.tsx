@@ -17,7 +17,7 @@ export function ProjectsShowcase({
   }, [cat, items, limit]);
 
   return (
-    <section className="section bg-[#E8F4FC]">
+    <section className="section bg-[#E3EEFA]">
       <div className="container">
         {heading && (
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
