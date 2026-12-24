@@ -11,6 +11,7 @@ export type Service = {
   icon: IconKey;
   headline: string;
   intro: string;
+  marketplaceUrl?: string; // external marketplace gig link
   items: string[];
   challenges: string[];
   solutions: { title: string; body: string }[];
@@ -213,6 +214,7 @@ export const services: Service[] = [
     icon: "gauge",
     headline: "Find what is blocking your sales.",
     intro: "A complete Shopify CRO audit to identify the issues affecting your store's conversions, sales, trust and user experience.",
+    marketplaceUrl: "https://www.fiverr.com/paulshadrack/do-conversion-rate-optimization-cro-audit-shopify-cro-for-shopify-your-store",
     items: ["Homepage and store structure audit", "Product page review", "Mobile speed and UX", "Cart and checkout analysis", "Trust and conversion optimisation"],
     challenges: [],
     solutions: [],
@@ -228,6 +230,7 @@ export const services: Service[] = [
     icon: "megaphone",
     headline: "Content that keeps your brand in front of buyers.",
     intro: "Social media management and content creation for brands and online stores: posts, reels, stories and monthly reports.",
+    marketplaceUrl: "https://www.fiverr.com/paulshadrack/be-your-social-media-manager-social-media-marketing-manager",
     items: ["Posts", "Reels", "Stories", "Monthly reports"],
     challenges: [],
     solutions: [],
@@ -243,6 +246,7 @@ export const services: Service[] = [
     icon: "search",
     headline: "Be found in search and AI answers.",
     intro: "On-page SEO, GEO and AEO optimisation for WordPress, Shopify and Wix websites.",
+    marketplaceUrl: "https://www.fiverr.com/paulshadrack/do-on-page-seo-geo-aeo-optimization-for-wordpress-shopify-wix-website",
     items: ["On-page SEO", "GEO optimisation", "AEO optimisation"],
     challenges: [],
     solutions: [],
@@ -258,6 +262,7 @@ export const services: Service[] = [
     icon: "rocket",
     headline: "Social media run professionally, end to end.",
     intro: "Professional social media marketing management and content creation.",
+    marketplaceUrl: "https://www.fiverr.com/paulshadrack/be-your-professional-social-media-marketing-manager-and-content-creator",
     items: ["Social media marketing management", "Content creation"],
     challenges: [],
     solutions: [],
@@ -273,6 +278,7 @@ export const services: Service[] = [
     icon: "heart",
     headline: "Promote your crowdfunding campaign.",
     intro: "Promotion for your GoFundMe, Kickstarter or Indiegogo crowdfunding campaign.",
+    marketplaceUrl: "https://www.fiverr.com/paulshadrack/promote-your-gofundme-kickstarter-indiegogo-crowdfunding-campaign",
     items: ["GoFundMe promotion", "Kickstarter promotion", "Indiegogo promotion"],
     challenges: [],
     solutions: [],
@@ -288,6 +294,7 @@ export const services: Service[] = [
     icon: "cart",
     headline: "Set up and sell on TikTok Shop.",
     intro: "TikTok Shop setup and integration, fixing TikTok dropshipping, TikTok Shop marketing and TikTok Shop ads.",
+    marketplaceUrl: "https://www.fiverr.com/paulshadrack/setup-tiktok-shop-fix-tiktok-dropshipping-tiktok-shop-marketing-tiktok-shop-ads",
     items: ["TikTok Shop setup", "TikTok Shop integration", "TikTok Shop ads"],
     challenges: [],
     solutions: [],
