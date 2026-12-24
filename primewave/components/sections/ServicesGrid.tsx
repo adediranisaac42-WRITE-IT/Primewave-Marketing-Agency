@@ -5,7 +5,7 @@ import { services } from "@/lib/data/services";
 
 export function ServicesGrid({ heading = true }: { heading?: boolean }) {
   return (
-    <section id="services" className="section bg-mist">
+    <section id="services" className="section bg-[#E8F4FC]">
       <div className="container">
         {heading && (
           <SectionHeading

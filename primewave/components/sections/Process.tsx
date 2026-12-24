@@ -20,7 +20,7 @@ export function Process({
   const scale = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
 
   return (
-    <section className="section bg-white">
+    <section className="section bg-gradient-to-b from-[#F3F8FD] via-white to-white">
       <div className="container">
         <SectionHeading eyebrow={eyebrow} title={title} align="center" />
         <ol ref={ref} className="relative mx-auto mt-20 max-w-3xl">

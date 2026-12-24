@@ -1,7 +1,7 @@
 "use client";
 import { motion, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
-import { HeroVisual } from "./HeroVisual";
+import Image from "next/image";
 import { site } from "@/lib/site";
 
 export function Hero() {
@@ -66,7 +66,9 @@ export function Hero() {
             ))}
           </motion.ul>
         </div>
-        <HeroVisual />
+        <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-lift ring-1 ring-white/10 lg:aspect-[5/4]">
+          <Image src="/images/sections/hero-team.jpg" alt="Two PrimeWave strategists reviewing campaign results together on a laptop" fill priority sizes="(min-width:1024px) 50vw, 100vw" className="object-cover object-center" />
+        </div>
       </div>
     </section>
   );
