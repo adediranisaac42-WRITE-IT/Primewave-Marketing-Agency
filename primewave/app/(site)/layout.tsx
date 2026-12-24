@@ -5,6 +5,7 @@ import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { Preloader } from "@/components/motion/Preloader";
 import { site } from "@/lib/site";
 import { VisitTracker } from "@/components/sections/VisitTracker";
+import { WhatsAppFloat } from "@/components/ui/WhatsAppFloat";
 
 const orgJsonLd = {
   "@context": "https://schema.org",
@@ -33,6 +34,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <main id="main">{children}</main>
       <Footer />
       <VisitTracker />
+      <WhatsAppFloat />
     </>
   );
 }
