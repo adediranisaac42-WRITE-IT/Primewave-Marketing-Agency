@@ -10,6 +10,15 @@ import { Testimonials } from "@/components/sections/Testimonials";
 import { Faq } from "@/components/sections/Faq";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { homeFaqs } from "@/lib/data/faqs";
+import { site } from "@/lib/site";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: { absolute: `${site.name} | ${site.tagline}` },
+  description: site.description,
+  alternates: { canonical: "/" },
+  openGraph: { title: `${site.name} | ${site.tagline}`, description: site.description, url: "/", siteName: site.name, type: "website", locale: "en_GB" },
+};
 
 export default function HomePage() {
   return (
