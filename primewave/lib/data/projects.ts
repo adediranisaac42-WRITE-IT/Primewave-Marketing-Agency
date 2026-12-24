@@ -32,6 +32,14 @@ const realProjects: Project[] = [
     technologies: ["Social media", "Content creation", "Monthly reporting"],
     images: ["/images/projects/social-media-manager-cover.jpg"],
   },
+  {
+    slug: "shopify-cro-store-audit",
+    title: "Shopify CRO Store Audit & Optimization",
+    category: "Shopify & E-commerce",
+    description: "Shopify store audit and conversion optimization: homepage and store structure, product pages, mobile speed, cart and checkout, and a prioritised optimization roadmap.",
+    technologies: ["Shopify", "Conversion rate optimization", "Store audit"],
+    images: ["/images/projects/shopify-cro-audit-cover.jpg"],
+  },
 ];
 
 const devPlaceholders: Project[] = portfolioCategories.map((category, i) => ({
