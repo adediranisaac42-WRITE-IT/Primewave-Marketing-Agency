@@ -1,6 +1,6 @@
 export const serviceOptions = [
   "Digital Marketing", "E-commerce Growth / Shopify", "CRM Solutions", "Email & SMS Marketing",
-  "Website Design & Development", "Business Growth Strategy", "Not sure yet",
+  "Website Design & Development", "Business Growth Strategy", "Store & Website Audit", "Not sure yet",
 ] as const;
 
 export const budgetOptions = [
