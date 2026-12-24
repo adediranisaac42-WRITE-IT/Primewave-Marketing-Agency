@@ -36,7 +36,7 @@ export function HeroVisual() {
         </defs>
         {["M110 300 C 180 260, 200 220, 250 200", "M390 90 C 340 130, 300 170, 250 200", "M400 320 C 340 290, 300 240, 250 200"].map((d, i) => (
           <motion.path key={d} d={d} stroke="url(#ln)" strokeWidth="1.5" strokeDasharray="4 6"
-            initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.6, delay: 0.8 + i * 0.2 }} />
+            initial={{ pathLength: 0 } as never} animate={{ pathLength: 1 } as never} transition={{ duration: 1.6, delay: 0.8 + i * 0.2 }} />
         ))}
       </svg>
 
