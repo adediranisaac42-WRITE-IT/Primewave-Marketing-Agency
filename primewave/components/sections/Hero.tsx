@@ -52,9 +52,9 @@ export function Hero() {
             initial={reduce ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 1 }}
             className="mt-10 flex flex-col gap-3 sm:flex-row"
           >
-            <Button href="/audit" className="ring-4 ring-royal/30">Run a Free Audit</Button>
-            <Button href="/services" variant="secondary">Explore Our Services</Button>
-            <Button href="/contact" variant="secondary">Book a Consultation</Button>
+            <Button href="/audit" className="whitespace-nowrap ring-4 ring-royal/30">Run a Free Audit</Button>
+            <Button href="/services" variant="secondary" className="whitespace-nowrap">Explore Our Services</Button>
+            <Button href="/contact" variant="secondary" className="whitespace-nowrap">Book a Consultation</Button>
           </motion.div>
 
           <motion.ul
