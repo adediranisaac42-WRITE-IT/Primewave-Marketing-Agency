@@ -4,6 +4,7 @@ import { Cursor } from "@/components/motion/Cursor";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { Preloader } from "@/components/motion/Preloader";
 import { site } from "@/lib/site";
+import { VisitTracker } from "@/components/sections/VisitTracker";
 
 const orgJsonLd = {
   "@context": "https://schema.org",
@@ -31,6 +32,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <Navbar />
       <main id="main">{children}</main>
       <Footer />
+      <VisitTracker />
     </>
   );
 }
