@@ -17,7 +17,7 @@ export function Hero() {
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-navy" />
       </div>
 
-      <div className="container grid items-center gap-16 lg:grid-cols-[1.05fr_1fr]">
+      <div className="container grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14 xl:gap-20">
         <div>
           <motion.p
             initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}
@@ -66,7 +66,7 @@ export function Hero() {
             ))}
           </motion.ul>
         </div>
-        <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-lift ring-1 ring-white/10 lg:aspect-[5/4]">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-lift ring-1 ring-white/10 lg:aspect-auto lg:h-[600px] xl:h-[660px]">
           <Image src="/images/sections/hero-team.jpg" alt="Two PrimeWave strategists reviewing campaign results together on a laptop" fill priority sizes="(min-width:1024px) 50vw, 100vw" className="object-cover object-center" />
         </div>
       </div>
