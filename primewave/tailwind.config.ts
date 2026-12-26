@@ -10,7 +10,7 @@ const config: Config = {
         royal: { DEFAULT: "#1D6BE0", 600: "#1758B8" },
         electric: { DEFAULT: "#2FA7FF" },
         slate: { DEFAULT: "#17243A", ink: "#17243A", muted: "#5B6B82", line: "#E2E8F1" },
-        mist: { DEFAULT: "#EEF5FD" },
+        mist: { DEFAULT: "#F5F9FE" },
       },
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
