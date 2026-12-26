@@ -3,7 +3,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ServiceCard } from "@/components/ui/ServiceCard";
 import { services } from "@/lib/data/services";
 
-export function ServicesGrid({ heading = true }: { heading?: boolean }) {
+export function ServicesGrid({ heading = true, visuals = false }: { heading?: boolean; visuals?: boolean }) {
   return (
     <section id="services" className="section bg-[#E3EEFA]">
       <div className="container">
@@ -16,7 +16,7 @@ export function ServicesGrid({ heading = true }: { heading?: boolean }) {
         )}
         <Stagger className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {services.map((s, i) => (
-            <StaggerItem key={s.slug}><ServiceCard service={s} index={i} /></StaggerItem>
+            <StaggerItem key={s.slug}><ServiceCard service={s} index={i} visual={visuals} /></StaggerItem>
           ))}
         </Stagger>
       </div>

@@ -4,6 +4,9 @@ import { PageHero } from "@/components/sections/PageHero";
 import { Process } from "@/components/sections/Process";
 import { Faq } from "@/components/sections/Faq";
 import { FinalCta } from "@/components/sections/FinalCta";
+import { Testimonials } from "@/components/sections/Testimonials";
+import { TrustBar } from "@/components/inner/TrustBar";
+import { ServiceVisual } from "@/components/inner/ServiceVisual";
 import { ProjectsShowcase } from "@/components/sections/ProjectsShowcase";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
@@ -50,6 +53,7 @@ export default async function ServicePage({ params }: Props) {
         title={s.headline}
         intro={s.intro}
         crumbs={[{ label: "Home", href: "/" }, { label: "Services", href: "/services" }, { label: s.title }]}
+        visual={<ServiceVisual service={s} />}
       >
         <Button href="/contact">Book a Consultation</Button>
         {s.marketplaceUrl && (
@@ -58,6 +62,8 @@ export default async function ServicePage({ params }: Props) {
           </a>
         )}
       </PageHero>
+
+      <TrustBar />
 
       {/* What's included */}
       <section className="section bg-white">
@@ -91,6 +97,7 @@ export default async function ServicePage({ params }: Props) {
       <section className="section bg-mist">
         <div className="container">
           <SectionHeading eyebrow="Our Solutions" title="How we help." />
+          <ServiceVisual service={s} compact className="mt-12" />
           <Stagger className="mt-14 grid gap-6 md:grid-cols-2">
             {s.solutions.map((sol, i) => (
               <StaggerItem key={sol.title} className="rounded-3xl border border-slate-line bg-white p-8 shadow-card">
@@ -104,6 +111,7 @@ export default async function ServicePage({ params }: Props) {
       </section>
 
       <Process steps={s.process} eyebrow="Implementation" title="How we deliver." />
+      <Testimonials />
       {related.length > 0 && <ProjectsShowcase items={related} initialCategory={s.portfolioCategory} heading={false} />}
       {s.faqs.length > 0 && <Faq items={s.faqs} title={`${s.title} FAQs.`} />}
       <FinalCta title={`Let's talk about your ${s.title.toLowerCase()} goals.`} cta="Book a Consultation" />

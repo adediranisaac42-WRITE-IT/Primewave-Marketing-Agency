@@ -33,7 +33,7 @@ export function PageHero({
         )}
         {children && <Reveal delay={0.45}><div className="mt-10">{children}</div></Reveal>}
         </div>
-        {visual && <Reveal delay={0.3} className="hidden lg:block">{visual}</Reveal>}
+        {visual && <Reveal delay={0.3} className="mt-6 lg:mt-0">{visual}</Reveal>}
       </div>
     </section>
   );

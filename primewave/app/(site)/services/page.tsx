@@ -2,6 +2,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { ServicesGrid } from "@/components/sections/ServicesGrid";
 import { Process } from "@/components/sections/Process";
 import { FinalCta } from "@/components/sections/FinalCta";
+import { TrustBar } from "@/components/inner/TrustBar";
 import { Button } from "@/components/ui/Button";
 import { pageMeta } from "@/lib/seo";
 
@@ -22,7 +23,8 @@ export default function ServicesPage() {
       >
         <Button href="/contact">Book a Consultation</Button>
       </PageHero>
-      <ServicesGrid heading={false} />
+      <ServicesGrid heading={false} visuals />
+      <TrustBar />
       <Process />
       <FinalCta />
     </>

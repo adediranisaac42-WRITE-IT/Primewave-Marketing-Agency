@@ -4,9 +4,10 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { Service } from "@/lib/data/services";
 import { Icon } from "./Icon";
+import { ServiceVisual } from "@/components/inner/ServiceVisual";
 
 /** Interactive card: gentle 3D tilt + spotlight that follows the pointer. */
-export function ServiceCard({ service, index }: { service: Service; index: number }) {
+export function ServiceCard({ service, index, visual = false }: { service: Service; index: number; visual?: boolean }) {
   const mx = useMotionValue(0.5);
   const my = useMotionValue(0.5);
   const rx = useSpring(useTransform(my, [0, 1], [4, -4]), { stiffness: 200, damping: 20 });
@@ -26,6 +27,7 @@ export function ServiceCard({ service, index }: { service: Service; index: numbe
       style={{ rotateX: rx, rotateY: ry, transformPerspective: 1000 }}
       className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-slate-line bg-white p-8 shadow-card transition-shadow duration-500 hover:shadow-lift"
     >
+      {visual && <ServiceVisual service={service} compact className="relative mb-7 rounded-2xl shadow-none ring-0" />}
       <motion.div aria-hidden className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100" style={{ background: bg }} />
       <div className="relative flex items-start justify-between">
         <span className="grid h-14 w-14 place-items-center rounded-2xl bg-mist text-royal transition-all duration-500 group-hover:bg-royal group-hover:text-white">
