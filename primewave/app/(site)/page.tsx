@@ -26,7 +26,7 @@ export default function HomePage() {
       <Hero />
       <Capabilities />
       <AboutIntro />
-      <ServicesGrid />
+      <ServicesGrid visuals />
       <WhyChoose />
       <Process />
       <ProjectsShowcase limit={4} />

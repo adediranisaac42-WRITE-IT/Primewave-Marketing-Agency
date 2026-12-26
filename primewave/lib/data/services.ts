@@ -9,6 +9,7 @@ export type Service = {
   title: string;
   short: string;
   icon: IconKey;
+  photo?: string; // optional photo shown in the service visual
   headline: string;
   intro: string;
   marketplaceUrl?: string; // external marketplace gig link
@@ -40,6 +41,7 @@ export const services: Service[] = [
     title: "Digital Marketing",
     short: "Reach the right audience with SEO, social, content and paid campaigns built around measurable goals.",
     icon: "megaphone",
+    photo: "/images/services/digital-marketing.jpg",
     headline: "Marketing that attracts the customers you actually want.",
     intro:
       "We plan and run digital marketing that connects your brand with qualified audiences — combining organic visibility, social presence, content and paid media into one coherent strategy.",
@@ -69,6 +71,7 @@ export const services: Service[] = [
     title: "E-commerce Growth",
     short: "Shopify builds, redesigns, audits and conversion optimisation for stores ready to scale.",
     icon: "cart",
+    photo: "/images/services/ecommerce-growth.jpg",
     headline: "Shopify stores engineered to convert.",
     intro:
       "From new store builds to detailed conversion audits, we help e-commerce brands, Shopify merchants and dropshipping businesses turn visitors into repeat customers.",
@@ -101,6 +104,7 @@ export const services: Service[] = [
     title: "CRM Solutions",
     short: "Implement and optimise CRM systems that organise leads, automate follow-up and grow retention.",
     icon: "users",
+    photo: "/images/services/crm-solutions.jpg",
     headline: "Customer relationships, systemised.",
     intro: "See our dedicated CRM Solutions page for the full picture.",
     items: [
@@ -149,6 +153,7 @@ export const services: Service[] = [
     title: "Website Design & Development",
     short: "Fast, responsive business and e-commerce websites designed to build trust and drive action.",
     icon: "monitor",
+    photo: "/images/services/website-development.jpg",
     headline: "Websites that look premium and perform even better.",
     intro:
       "We design and build business websites, e-commerce stores and landing pages that are fast, accessible, mobile-first and built around conversion.",
@@ -181,6 +186,7 @@ export const services: Service[] = [
     title: "Business Growth Strategy",
     short: "Research-led strategy that clarifies your market, your competitors and your next move.",
     icon: "compass",
+    photo: "/images/services/growth-strategy.jpg",
     headline: "Clarity on where to grow — and how.",
     intro:
       "We help founders and growing businesses make better decisions with competitor analysis, market research and practical digital growth strategies.",

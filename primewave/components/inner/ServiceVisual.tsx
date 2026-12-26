@@ -1,5 +1,6 @@
 import { CheckCircle2 } from "lucide-react";
 import type { Service } from "@/lib/data/services";
+import Image from "next/image";
 import { Icon } from "@/components/ui/Icon";
 
 const chipPositions = [
@@ -21,14 +22,22 @@ export function ServiceVisual({
       aria-hidden
       className={`relative w-full overflow-hidden rounded-[2rem] bg-navy shadow-lift ring-1 ring-white/10 ${compact ? "aspect-[16/7]" : "aspect-[5/4]"} ${className}`}
     >
+      {service.photo && (
+        <>
+          <Image src={service.photo} alt="" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-t from-navy/70 via-navy/15 to-transparent" />
+        </>
+      )}
       <div className="absolute inset-0 bg-grid-faint [background-size:48px_48px] opacity-70 [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_80%)]" />
       <div className="absolute -left-16 -top-16 h-64 w-64 rounded-full bg-royal/40 blur-3xl" />
       <div className="absolute -bottom-16 -right-10 h-56 w-56 rounded-full bg-electric/30 blur-3xl" />
+      {!service.photo && (
       <div className="absolute inset-0 grid place-items-center">
         <span className={`grid place-items-center rounded-3xl bg-gradient-to-br from-royal to-electric text-white shadow-glow ${compact ? "h-20 w-20" : "h-28 w-28"}`}>
           <Icon name={service.icon} className={compact ? "h-9 w-9" : "h-12 w-12"} />
         </span>
       </div>
+      )}
       {chips.map((c, i) => (
         <span
           key={c}
