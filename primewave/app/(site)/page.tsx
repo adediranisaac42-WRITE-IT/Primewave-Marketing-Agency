@@ -7,6 +7,7 @@ import { Process } from "@/components/sections/Process";
 import { ProjectsShowcase } from "@/components/sections/ProjectsShowcase";
 import { Founder } from "@/components/sections/Founder";
 import { Testimonials } from "@/components/sections/Testimonials";
+import { CustomerVideos } from "@/components/sections/CustomerVideos";
 import { Faq } from "@/components/sections/Faq";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { homeFaqs } from "@/lib/data/faqs";
@@ -32,6 +33,7 @@ export default function HomePage() {
       <ProjectsShowcase limit={4} />
       <Founder />
       <Testimonials />
+      <CustomerVideos />
       <Faq items={homeFaqs} />
       <FinalCta />
     </>
