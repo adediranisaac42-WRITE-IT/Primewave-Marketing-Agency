@@ -2,6 +2,7 @@ import { Mail, MessageCircle, Phone, Globe2, CalendarCheck } from "lucide-react"
 import { PageHero } from "@/components/sections/PageHero";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { Reveal } from "@/components/motion/Reveal";
+import { HeroVisual } from "@/components/sections/HeroVisual";
 import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -19,6 +20,7 @@ export default function ContactPage() {
         title="Let's talk about your growth."
         intro="Share a few details about your business and what you'd like to achieve. We'll come back to you to arrange a consultation."
         crumbs={[{ label: "Home", href: "/" }, { label: "Contact" }]}
+        visual={<HeroVisual />}
       />
       <section className="section bg-mist">
         <div className="container grid gap-12 lg:grid-cols-[0.75fr_1.25fr]">

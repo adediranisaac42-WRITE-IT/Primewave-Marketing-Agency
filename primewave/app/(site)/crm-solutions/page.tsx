@@ -10,6 +10,7 @@ import { Icon } from "@/components/ui/Icon";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { crmChallenges, crmFaqs, crmPillars, crmPlatforms, crmProcess } from "@/lib/data/crm";
 import { projects } from "@/lib/data/projects";
+import { HeroVisual } from "@/components/sections/HeroVisual";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -29,6 +30,7 @@ export default function CrmPage() {
         title="Customer relationships, systemised for growth."
         intro="We implement, configure and optimise CRM systems that organise your leads, automate follow-up, give you a clear view of your pipeline and keep customers coming back."
         crumbs={[{ label: "Home", href: "/" }, { label: "CRM Solutions" }]}
+        visual={<HeroVisual />}
       >
         <div className="flex flex-wrap gap-3">
           <Button href="/contact">Book a CRM Consultation</Button>

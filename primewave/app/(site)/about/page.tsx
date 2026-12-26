@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { PageHero } from "@/components/sections/PageHero";
 import { Founder } from "@/components/sections/Founder";
 import { WhyChoose } from "@/components/sections/WhyChoose";
@@ -5,6 +6,7 @@ import { Process } from "@/components/sections/Process";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/motion/Reveal";
+import { HeroVisual } from "@/components/sections/HeroVisual";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -26,6 +28,7 @@ export default function AboutPage() {
         title="More Than Marketing. A Strategic Partner for Business Growth."
         intro="We help businesses strengthen their digital presence, attract qualified customers, improve website performance, increase conversions and build stronger customer relationships."
         crumbs={[{ label: "Home", href: "/" }, { label: "About" }]}
+        visual={<HeroVisual />}
       />
       <section className="section bg-white">
         <div className="container grid gap-16 lg:grid-cols-2">
@@ -48,8 +51,12 @@ export default function AboutPage() {
           <SectionHeading eyebrow="Who We Help" title="Built for ambitious businesses." />
           <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {audiences.map((a, i) => (
-              <Reveal as="li" key={a} delay={i * 0.05} className="rounded-2xl border border-slate-line bg-white p-6 font-semibold text-navy shadow-card">{a}</Reveal>
+              <Reveal as="li" key={a} delay={i * 0.05} className="rounded-2xl border border-slate-line bg-white p-6 font-semibold text-navy shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-royal/40 hover:shadow-lift">{a}</Reveal>
             ))}
+            <Reveal as="li" delay={audiences.length * 0.05} className="relative grid place-items-center overflow-hidden rounded-2xl bg-navy p-6 shadow-lift">
+              <div aria-hidden className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-royal/40 blur-3xl" />
+              <Image src="/images/primewave-mark.png" alt="" width={64} height={64} className="relative h-14 w-14 object-contain" />
+            </Reveal>
           </ul>
         </div>
       </section>
