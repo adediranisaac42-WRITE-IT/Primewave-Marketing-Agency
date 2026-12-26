@@ -1,6 +1,7 @@
 "use client";
 import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { useRef } from "react";
+import Image from "next/image";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const defaultSteps = [
@@ -20,9 +21,13 @@ export function Process({
   const scale = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
 
   return (
-    <section className="section bg-gradient-to-b from-[#F3F8FD] via-white to-white">
-      <div className="container">
-        <SectionHeading eyebrow={eyebrow} title={title} align="center" />
+    <section className="dark-section section relative isolate overflow-hidden bg-navy">
+      <div aria-hidden className="absolute inset-0 -z-10">
+        <Image src="/images/services/growth-strategy.jpg" alt="" fill sizes="100vw" className="object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-br from-navy via-navy/90 to-royal/60" />
+      </div>
+      <div className="container relative">
+        <SectionHeading dark eyebrow={eyebrow} title={title} align="center" />
         <ol ref={ref} className="relative mx-auto mt-20 max-w-3xl">
           <div aria-hidden className="absolute bottom-0 left-[27px] top-0 w-px bg-slate-line md:left-1/2" />
           <motion.div aria-hidden style={{ scaleY: reduce ? 1 : scale }} className="absolute bottom-0 left-[27px] top-0 w-px origin-top bg-brand-gradient md:left-1/2" />
@@ -46,8 +51,8 @@ export function Process({
                   transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                   className={`rounded-3xl border border-slate-line bg-white p-7 shadow-card md:col-span-1 ${right ? "md:col-start-2" : "md:col-start-1 md:text-right"}`}
                 >
-                  <h3 className="text-2xl font-bold text-navy">{s.title}</h3>
-                  <p className="mt-2 leading-relaxed text-slate-muted">{s.body}</p>
+                  <h3 className="text-2xl font-bold text-white">{s.title}</h3>
+                  <p className="mt-2 leading-relaxed text-white/70">{s.body}</p>
                 </motion.div>
               </li>
             );
