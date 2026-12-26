@@ -249,6 +249,7 @@ export const services: Service[] = [
   },
   {
     slug: "on-page-seo-geo-aeo",
+    photo: "/images/services/on-page-seo-geo-aeo.jpg",
     href: "/services/on-page-seo-geo-aeo",
     title: "On-Page SEO, GEO & AEO",
     short: "On-page SEO, GEO and AEO optimisation for WordPress, Shopify and Wix websites.",
@@ -265,6 +266,7 @@ export const services: Service[] = [
   },
   {
     slug: "social-media-management",
+    photo: "/images/services/social-media-management.jpg",
     href: "/services/social-media-management",
     title: "Social Media Management",
     short: "Professional social media marketing management and content creation.",
@@ -281,6 +283,7 @@ export const services: Service[] = [
   },
   {
     slug: "tiktok-shop-setup-marketing",
+    photo: "/images/services/tiktok-shop-setup-marketing.jpg",
     href: "/services/tiktok-shop-setup-marketing",
     title: "TikTok Shop Setup & Marketing",
     short: "TikTok Shop setup and integration, dropshipping fixes, TikTok Shop marketing and ads.",
