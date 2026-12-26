@@ -26,7 +26,7 @@ export function HeroVisual() {
       }}
       onPointerLeave={() => { mx.set(0); my.set(0); }}
       style={reduce ? undefined : { rotateX: rX, rotateY: rY, transformPerspective: 1400 }}
-      className="relative mx-auto aspect-[5/4] w-full max-w-[620px]"
+      className="relative mx-auto aspect-[4/5] w-full max-w-[620px] sm:aspect-[5/4]"
       aria-hidden
     >
       {/* Connection lines */}
