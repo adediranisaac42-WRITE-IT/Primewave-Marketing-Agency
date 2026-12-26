@@ -10,7 +10,17 @@ export function Hero() {
   return (
     <section className="dark-section relative isolate overflow-hidden bg-navy pb-20 pt-36 md:pb-28 md:pt-44">
       {/* Background */}
-      <div aria-hidden className="absolute inset-0 -z-10">
+      <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden">
+        <Image
+          src="/images/sections/hero-team.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[70%_30%]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/85 to-navy/30" />
+        <div className="absolute inset-0 bg-navy/20" />
         <div className="absolute inset-0 bg-grid-faint [background-size:64px_64px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
         <div className="absolute -left-40 top-0 h-[560px] w-[560px] animate-drift rounded-full bg-royal/25 blur-[140px]" />
         <div className="absolute -right-20 bottom-0 h-[460px] w-[460px] animate-drift rounded-full bg-electric/15 blur-[140px] [animation-delay:-9s]" />
@@ -66,29 +76,6 @@ export function Hero() {
             ))}
           </motion.ul>
         </div>
-        <motion.div
-          initial={reduce ? false : { opacity: 0, scale: 0.97, y: 24 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 1.1, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          className="relative"
-        >
-          {/* Soft glow behind the photo */}
-          <div aria-hidden className="absolute -inset-6 -z-10 rounded-[3rem] bg-gradient-to-br from-royal/35 via-electric/10 to-transparent blur-3xl" />
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2rem] shadow-lift ring-1 ring-white/15 lg:aspect-[5/4]">
-            <Image
-              src="/images/sections/hero-team.jpg"
-              alt="Two PrimeWave strategists reviewing campaign results together on a laptop"
-              fill
-              priority
-              sizes="(min-width:1024px) 50vw, 100vw"
-              quality={95}
-              className="object-cover object-[center_35%] transition-transform duration-[1800ms] ease-out hover:scale-[1.03]"
-            />
-            {/* Gradient so the photo blends into the navy banner */}
-            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy/25 via-transparent to-transparent" />
-            <div aria-hidden className="absolute inset-0 rounded-[2rem] bg-gradient-to-tr from-royal/10 to-transparent mix-blend-overlay" />
-          </div>
-        </motion.div>
       </div>
     </section>
   );
