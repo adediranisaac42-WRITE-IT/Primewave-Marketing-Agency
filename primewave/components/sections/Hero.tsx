@@ -74,7 +74,7 @@ export function Hero() {
         >
           {/* Soft glow behind the photo */}
           <div aria-hidden className="absolute -inset-6 -z-10 rounded-[3rem] bg-gradient-to-br from-royal/35 via-electric/10 to-transparent blur-3xl" />
-          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[2rem] bg-navy shadow-lift ring-1 ring-white/15">
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2rem] shadow-lift ring-1 ring-white/15 lg:aspect-[5/4]">
             <Image
               src="/images/sections/hero-team.jpg"
               alt="Two PrimeWave strategists reviewing campaign results together on a laptop"
@@ -82,7 +82,7 @@ export function Hero() {
               priority
               sizes="(min-width:1024px) 50vw, 100vw"
               quality={95}
-              className="object-contain transition-transform duration-[1800ms] ease-out hover:scale-[1.02]"
+              className="object-cover object-[center_35%] transition-transform duration-[1800ms] ease-out hover:scale-[1.03]"
             />
             {/* Gradient so the photo blends into the navy banner */}
             <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy/25 via-transparent to-transparent" />
