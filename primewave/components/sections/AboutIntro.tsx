@@ -5,11 +5,11 @@ import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import type { IconKey } from "@/lib/data/services";
 
-const blocks: { icon: IconKey; label: string }[] = [
-  { icon: "megaphone", label: "Digital Marketing" },
-  { icon: "monitor", label: "Website Development" },
-  { icon: "cart", label: "E-commerce Optimisation" },
-  { icon: "users", label: "Customer Relationship Management" },
+const blocks: { icon: IconKey; label: string; photo: string }[] = [
+  { icon: "megaphone", label: "Digital Marketing", photo: "/images/about/digital-marketing.jpg" },
+  { icon: "monitor", label: "Website Development", photo: "/images/about/website-development.jpg" },
+  { icon: "cart", label: "E-commerce Optimisation", photo: "/images/about/ecommerce-optimisation.jpg" },
+  { icon: "users", label: "Customer Relationship Management", photo: "/images/about/customer-relationship.jpg" },
 ];
 
 export function AboutIntro() {
@@ -41,9 +41,13 @@ export function AboutIntro() {
             <div className="grid grid-cols-2 gap-4">
               {blocks.map((b, i) => (
                 <Reveal key={b.label} delay={i * 0.08}>
-                  <div className={`flex aspect-square flex-col justify-between rounded-2xl p-6 ${i === 1 || i === 2 ? "bg-navy text-white" : "bg-white text-navy shadow-card"}`}>
-                    <Icon name={b.icon} className={`h-7 w-7 ${i === 1 || i === 2 ? "text-electric" : "text-royal"}`} />
-                    <p className="font-display text-lg font-semibold leading-snug">{b.label}</p>
+                  <div className="group relative flex aspect-square flex-col justify-end overflow-hidden rounded-2xl bg-navy p-6 text-white shadow-card">
+                    <img src={b.photo} alt="" loading="eager" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <div aria-hidden className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-navy via-navy/90 to-transparent" />
+                    <div className="relative space-y-3">
+                      <Icon name={b.icon} className="h-7 w-7 text-electric" />
+                      <p className="font-display text-lg font-semibold leading-snug">{b.label}</p>
+                    </div>
                   </div>
                 </Reveal>
               ))}
