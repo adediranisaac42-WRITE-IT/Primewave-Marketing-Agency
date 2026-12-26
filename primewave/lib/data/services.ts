@@ -121,6 +121,7 @@ export const services: Service[] = [
     title: "Email & SMS Marketing",
     short: "Klaviyo flows and campaigns that recover revenue and turn first-time buyers into loyal customers.",
     icon: "mail",
+    photo: "/images/services/email-sms-marketing.jpg",
     headline: "Retention marketing that works while you sleep.",
     intro:
       "We design and manage Klaviyo email and SMS programmes — automated flows and campaigns that welcome, recover, re-engage and retain your customers.",
@@ -218,6 +219,7 @@ export const services: Service[] = [
     title: "Shopify CRO Store Audit",
     short: "A complete Shopify CRO audit to find what is holding back conversions, sales and trust on your store.",
     icon: "gauge",
+    photo: "/images/services/shopify-cro-store-audit.jpg",
     headline: "Find what is blocking your sales.",
     intro: "A complete Shopify CRO audit to identify the issues affecting your store's conversions, sales, trust and user experience.",
     marketplaceUrl: "https://www.fiverr.com/paulshadrack/do-conversion-rate-optimization-cro-audit-shopify-cro-for-shopify-your-store",
@@ -234,6 +236,7 @@ export const services: Service[] = [
     title: "Social Media Content Creation",
     short: "Social media management and content creation for brands and online stores.",
     icon: "megaphone",
+    photo: "/images/services/social-media-content-creation.jpg",
     headline: "Content that keeps your brand in front of buyers.",
     intro: "Social media management and content creation for brands and online stores: posts, reels, stories and monthly reports.",
     marketplaceUrl: "https://www.fiverr.com/paulshadrack/be-your-social-media-manager-social-media-marketing-manager",
