@@ -26,11 +26,11 @@ export function ProjectsShowcase({
           </div>
         )}
 
-        <div role="tablist" aria-label="Filter projects" className="mt-12 flex flex-wrap gap-2">
+        <div role="tablist" aria-label="Filter projects" className="-mx-5 mt-10 flex gap-2 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:mt-12 sm:flex-wrap sm:px-0 [&::-webkit-scrollbar]:hidden">
           {["All", ...portfolioCategories].map((c) => (
             <button
               key={c} role="tab" aria-selected={cat === c} onClick={() => setCat(c)}
-              className={cn("relative rounded-full px-5 py-2.5 text-sm font-semibold transition-colors", cat === c ? "text-white" : "text-slate-ink hover:text-royal")}
+              className={cn("relative shrink-0 whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-semibold transition-colors", cat === c ? "text-white" : "text-slate-ink hover:text-royal")}
             >
               {cat === c && <motion.span layoutId="pf-tab" className="absolute inset-0 rounded-full bg-navy" transition={{ type: "spring", stiffness: 400, damping: 32 }} />}
               <span className="relative">{c}</span>
@@ -39,7 +39,7 @@ export function ProjectsShowcase({
         </div>
 
         {filtered.length > 0 ? (
-          <motion.div layout className="mt-10 grid gap-6 md:grid-cols-2">
+          <motion.div layout className="mt-8 grid gap-5 sm:mt-10 sm:gap-6 md:grid-cols-2">
             <AnimatePresence mode="popLayout">
               {filtered.map((p) => (
                 <motion.div key={p.slug} layout initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.97 }} transition={{ duration: 0.4 }}>
