@@ -7,6 +7,7 @@ import { FinalCta } from "@/components/sections/FinalCta";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { HeroVisual } from "@/components/sections/HeroVisual";
+import { AboutIntegrated } from "@/components/inner/AboutIntegrated";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -46,6 +47,7 @@ export default function AboutPage() {
           </Reveal>
         </div>
       </section>
+      <AboutIntegrated />
       <section className="section bg-mist">
         <div className="container">
           <SectionHeading eyebrow="Who We Help" title="Built for ambitious businesses." />
