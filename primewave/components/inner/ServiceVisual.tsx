@@ -20,7 +20,7 @@ export function ServiceVisual({
   return (
     <div
       aria-hidden
-      className={`relative w-full overflow-hidden rounded-[2rem] bg-navy shadow-lift ring-1 ring-white/10 ${compact ? "aspect-[16/7]" : "aspect-[5/4]"} ${className}`}
+      className={`relative w-full overflow-hidden rounded-[2rem] bg-navy shadow-lift ring-1 ring-white/10 ${compact ? "aspect-[4/3]" : "aspect-[5/4]"} ${className}`}
     >
       {service.photo && (
         <>
