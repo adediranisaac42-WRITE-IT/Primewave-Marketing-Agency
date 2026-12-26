@@ -29,7 +29,7 @@ export function Process({
       <div className="container relative">
         <SectionHeading dark eyebrow={eyebrow} title={title} align="center" />
         <ol ref={ref} className="relative mx-auto mt-20 max-w-3xl">
-          <div aria-hidden className="absolute bottom-0 left-[27px] top-0 w-px bg-slate-line md:left-1/2" />
+          <div aria-hidden className="absolute bottom-0 left-[27px] top-0 w-px bg-white/15 md:left-1/2" />
           <motion.div aria-hidden style={{ scaleY: reduce ? 1 : scale }} className="absolute bottom-0 left-[27px] top-0 w-px origin-top bg-brand-gradient md:left-1/2" />
           {steps.map((s, i) => {
             const right = i % 2 === 1;
@@ -40,7 +40,7 @@ export function Process({
                   whileInView={{ scale: 1, opacity: 1 }}
                   viewport={{ once: true, margin: "-120px" }}
                   transition={{ type: "spring", stiffness: 200, damping: 18 }}
-                  className="relative z-10 grid h-14 w-14 place-items-center rounded-full border-4 border-white bg-navy font-display text-sm font-bold text-white shadow-lift md:absolute md:left-1/2 md:-translate-x-1/2"
+                  className="relative z-10 grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-royal to-electric font-display text-sm font-bold text-white shadow-glow ring-4 ring-navy md:absolute md:left-1/2 md:-translate-x-1/2"
                 >
                   {String(i + 1).padStart(2, "0")}
                 </motion.span>
@@ -49,10 +49,11 @@ export function Process({
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, margin: "-120px" }}
                   transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-                  className={`rounded-3xl border border-slate-line bg-white p-7 shadow-card md:col-span-1 ${right ? "md:col-start-2" : "md:col-start-1 md:text-right"}`}
+                  className={`glass relative overflow-hidden rounded-3xl p-7 shadow-xl shadow-black/30 md:col-span-1 ${right ? "md:col-start-2" : "md:col-start-1 md:text-right"}`}
                 >
-                  <h3 className="text-2xl font-bold text-white">{s.title}</h3>
-                  <p className="mt-2 leading-relaxed text-white/70">{s.body}</p>
+                  <span aria-hidden className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-electric/20 blur-2xl" />
+                  <h3 className="relative font-display text-2xl font-bold text-white">{s.title}</h3>
+                  <p className="relative mt-3 leading-relaxed text-white/75">{s.body}</p>
                 </motion.div>
               </li>
             );
