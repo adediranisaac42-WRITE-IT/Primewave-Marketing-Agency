@@ -51,24 +51,40 @@ export async function runMiniAudit(input: string): Promise<MiniAuditResult | { e
   const started = Date.now();
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+  let current = url;
   let res: Response;
   try {
-    res = await fetch(url, {
-      redirect: "manual",
-      signal: controller.signal,
-      headers: { "User-Agent": "PrimeWaveMiniAudit/1.0 (+https://primewaveagency.com)", Accept: "text/html" },
-    });
+    // Follow up to 3 redirects (for example http→https or bare domain→www),
+    // checking every hop so private addresses are still refused.
+    for (let hop = 0; ; hop++) {
+      res = await fetch(current, {
+        redirect: "manual",
+        signal: controller.signal,
+        headers: { "User-Agent": "PrimeWaveMiniAudit/1.0 (+https://primewaveagency.com)", Accept: "text/html" },
+      });
+      if (!(res.status >= 300 && res.status < 400)) break;
+      const loc = res.headers.get("location");
+      if (!loc || hop >= 2) {
+        clearTimeout(timer);
+        return { error: "The site redirects too many times. Please enter its final address directly." };
+      }
+      const next = normaliseUrl(new URL(loc, current).toString());
+      if (!next) {
+        clearTimeout(timer);
+        return { error: "The site redirects to an address that can't be audited." };
+      }
+      const hopAddrs = await lookup(next.hostname, { all: true }).catch(() => []);
+      if (hopAddrs.length === 0 || hopAddrs.some((a) => isPrivateAddress(a.address))) {
+        clearTimeout(timer);
+        return { error: "That address can't be audited." };
+      }
+      current = next;
+    }
   } catch {
     clearTimeout(timer);
     return { error: "The website didn't respond in time or refused the connection." };
   }
   const responseMs = Date.now() - started;
-
-  if (res.status >= 300 && res.status < 400) {
-    clearTimeout(timer);
-    const to = res.headers.get("location") ?? "another address";
-    return { error: `The site redirects to ${to}. Please enter that address directly.` };
-  }
 
   const reader = res.body?.getReader();
   let received = 0;
@@ -98,7 +114,7 @@ export async function runMiniAudit(input: string): Promise<MiniAuditResult | { e
   const hasCanonical = /<link[^>]+rel=["']canonical["']/i.test(html);
 
   const checks: AuditCheck[] = [
-    { label: "Uses HTTPS", pass: url.protocol === "https:", detail: url.protocol === "https:" ? "The site is served over a secure connection." : "The site isn't served over HTTPS." },
+    { label: "Uses HTTPS", pass: current.protocol === "https:", detail: current.protocol === "https:" ? "The site is served over a secure connection." : "The site isn't served over HTTPS." },
     { label: "Page loads successfully", pass: res.status === 200, detail: `The server responded with status ${res.status}.` },
     { label: "Response time", pass: responseMs < 1500, detail: `The first response took ${responseMs} ms. Under 1,500 ms is a good target.` },
     { label: "Page is HTML", pass: isHtml, detail: isHtml ? "The page returned HTML content." : "The page didn't return HTML, so the other checks couldn't run." },
@@ -112,5 +128,5 @@ export async function runMiniAudit(input: string): Promise<MiniAuditResult | { e
     { label: "Social sharing tags (Open Graph)", pass: hasOg, detail: hasOg ? "An og:title tag is present." : "No Open Graph tags were found, so shared links may look plain." },
   ];
 
-  return { url: url.toString(), checkedAt: new Date().toISOString(), responseMs, status: res.status, checks };
+  return { url: current.toString(), checkedAt: new Date().toISOString(), responseMs, status: res.status, checks };
 }
