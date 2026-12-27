@@ -2,6 +2,7 @@
 import { CheckCircle2, Loader2, XCircle } from "lucide-react";
 import { useRef, useState } from "react";
 import type { SiteAuditResult } from "@/lib/audit/site";
+import type { SpeedResult } from "@/lib/audit/speed";
 
 export function MiniAudit() {
   const [name, setName] = useState("");
@@ -12,10 +13,31 @@ export function MiniAudit() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState<SiteAuditResult | null>(null);
+  const [speed, setSpeed] = useState<SpeedResult | null>(null);
+  const [speedState, setSpeedState] = useState<"idle" | "loading" | "error">("idle");
+  const [speedError, setSpeedError] = useState("");
+
+  async function runSpeed(siteUrl: string) {
+    setSpeedState("loading");
+    try {
+      const res = await fetch("/api/mini-audit/speed", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url: siteUrl }),
+      });
+      const json = await res.json();
+      if (!res.ok || "error" in json) throw new Error(json.error ?? "The speed test couldn't run.");
+      setSpeed(json);
+      setSpeedState("idle");
+    } catch (err) {
+      setSpeedError(err instanceof Error ? err.message : "The speed test couldn't run.");
+      setSpeedState("error");
+    }
+  }
 
   async function run(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setBusy(true); setError(""); setResult(null); setSaveNote("");
+    setBusy(true); setError(""); setResult(null); setSaveNote(""); setSpeed(null); setSpeedState("idle"); setSpeedError("");
     try {
       if (name.trim().length < 2) throw new Error("Please enter your name.");
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) throw new Error("Please enter a valid email address.");
@@ -27,6 +49,7 @@ export function MiniAudit() {
       const json = await res.json();
       if (!res.ok || "error" in json) throw new Error(json.error ?? "Something went wrong.");
       setResult(json);
+      void runSpeed(json.url);
 
       // Save the visitor's details as a lead, with the audit summary, using the existing contact route.
       const summary = json.missing.length
@@ -64,8 +87,10 @@ export function MiniAudit() {
     <div className="rounded-[2rem] border border-slate-line bg-white p-6 shadow-card sm:p-10">
       <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
         <div>
-          <h2 className="text-3xl font-bold text-navy">Run a free quick audit</h2>
-          <p className="mt-3 text-slate-muted">Enter your details and website address. We&apos;ll check your home page, header, collections, product pages, cart and checkout, and policy pages, then show you what&apos;s missing. It&apos;s an automated check and doesn&apos;t replace a full audit.</p>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-royal">Free mini audit</p>
+          <h2 className="mt-2 text-3xl font-bold text-navy">Check your store for free</h2>
+          <p className="mt-3 text-slate-muted">Enter your details and website address. The mini audit checks your home page, header, collections, product pages, cart and checkout, policy pages, search basics, page speed and security. It is an automated check.</p>
+          <p className="mt-3 rounded-2xl bg-mist p-4 text-sm text-navy"><strong>This is the free mini audit.</strong> For the advanced full audit, we review every page by hand and give you a prioritised fix plan. <a href="/contact" className="font-semibold text-royal underline">Request the advanced audit</a>.</p>
           <form onSubmit={run} className="mt-8 grid gap-4">
             <label className="grid gap-1.5 text-sm font-semibold text-navy">Your name
               <input type="text" required value={name} onChange={(e) => setName(e.target.value)} autoComplete="name"
@@ -143,9 +168,28 @@ export function MiniAudit() {
                 })}
               </div>
 
+              <div className="rounded-3xl border border-slate-line bg-white p-6">
+                <div className="flex items-center justify-between gap-4">
+                  <h3 className="text-lg font-bold text-navy">Real speed test (mobile)</h3>
+                  {speed && <span className="rounded-full bg-mist px-3 py-1 text-xs font-semibold text-royal">{speed.checks.filter((c) => c.pass).length}/{speed.checks.length}</span>}
+                </div>
+                {speedState === "loading" && <p className="mt-4 flex items-center gap-2 text-sm text-slate-muted"><Loader2 className="h-4 w-4 animate-spin" /> Running Google&apos;s speed test. This can take up to 40 seconds.</p>}
+                {speedState === "error" && <p role="alert" className="mt-4 text-sm text-red-700">{speedError}</p>}
+                {speed && (
+                  <ul className="mt-4 space-y-3">
+                    {speed.checks.map((c) => (
+                      <li key={c.label} className="flex gap-3">
+                        {c.pass ? <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-green-600" /> : <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-600" />}
+                        <div><p className="font-semibold text-navy">{c.label}</p><p className="text-sm text-slate-muted">{c.detail}</p></div>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+
               <div className="rounded-3xl bg-mist p-6">
-                <p className="font-semibold text-navy">Want the full written report with priorities and fixes?</p>
-                <p className="mt-1 text-sm text-slate-muted">Use the enquiry form below and we&apos;ll send it to you. Checked {new Date(result.checkedAt).toLocaleString()}.</p>
+                <p className="font-semibold text-navy">Want the advanced full audit?</p>
+                <p className="mt-1 text-sm text-slate-muted">We review every page by hand, check the details automated tools miss, and send you a prioritised fix plan. Use the enquiry form below to request it. Checked {new Date(result.checkedAt).toLocaleString()}.</p>
               </div>
             </div>
           )}
