@@ -3,6 +3,7 @@ import { Loader2 } from "lucide-react";
 import { useRef, useState } from "react";
 import type { SiteAuditResult } from "@/lib/audit/site";
 import type { SpeedResult } from "@/lib/audit/speed";
+import { site } from "@/lib/site";
 
 export function MiniAudit() {
   const [name, setName] = useState("");
@@ -49,6 +50,7 @@ export function MiniAudit() {
       const json = await res.json();
       if (!res.ok || "error" in json) throw new Error(json.error ?? "Something went wrong.");
       setResult(json);
+      requestAnimationFrame(() => document.getElementById("audit-results")?.scrollIntoView({ behavior: "smooth", block: "start" }));
       void runSpeed(json.url);
 
       // Save the visitor's details as a lead, with the audit summary, using the existing contact route.
@@ -91,7 +93,7 @@ export function MiniAudit() {
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-royal">Free mini audit</p>
           <h2 className="mt-2 text-3xl font-bold text-navy">Check your store for free</h2>
           <p className="mt-3 text-slate-muted">Enter your details and website address. The mini audit checks your home page, header, collections, product pages, cart and checkout, policy pages, search basics, page speed and security. It is an automated check.</p>
-          <p className="mt-3 rounded-2xl bg-mist p-4 text-sm text-navy"><strong>This is the free mini audit.</strong> For the advanced full audit, we review every page by hand and give you a prioritised fix plan. <a href="/contact" className="font-semibold text-royal underline">Request the advanced audit</a>.</p>
+          <p className="mt-3 rounded-2xl bg-mist p-4 text-sm text-navy"><strong>This is the free mini audit.</strong> For the advanced full audit, we review every page by hand and give you a prioritised fix plan. <a href={site.contact.whatsapp ?? "#"} target="_blank" rel="noopener noreferrer" className="font-semibold text-royal underline">Message us on WhatsApp</a> or <a href={site.social.fiverr ?? "#"} target="_blank" rel="noopener noreferrer" className="font-semibold text-royal underline">order on Fiverr</a>.</p>
           <form onSubmit={run} className="mt-8 grid gap-4">
             <label className="grid gap-1.5 text-sm font-semibold text-navy">Your name
               <input type="text" required value={name} onChange={(e) => setName(e.target.value)} autoComplete="name"
@@ -118,11 +120,11 @@ export function MiniAudit() {
           {!result && !busy && (
             <div className="flex h-full min-h-[280px] flex-col items-center justify-center rounded-3xl bg-mist p-8 text-center">
               <p className="font-display text-xl font-semibold text-navy">Your results will appear here.</p>
-              <p className="mt-2 max-w-sm text-slate-muted">Fill in the form and we&apos;ll show a screenshot of your site, your score and what to fix first.</p>
+              <p className="mt-2 max-w-sm text-slate-muted">Fill in the form and we&apos;ll show a screenshot of your site, your score and what we found.</p>
             </div>
           )}
           {result && (
-            <div className="space-y-6">
+            <div id="audit-results" className="scroll-mt-24 space-y-6">
               <div className="overflow-hidden rounded-3xl border border-slate-line bg-white">
                 {speed?.screenshot ? (
                   <img src={speed.screenshot} alt={`Screenshot of ${result.url}`} className="block w-full" />
@@ -147,7 +149,7 @@ export function MiniAudit() {
 
               {result.priorities.length > 0 && (
                 <div className="rounded-3xl border border-slate-line bg-white p-6 sm:p-8">
-                  <h3 className="text-lg font-bold text-navy">What to fix first</h3>
+                  <h3 className="text-lg font-bold text-navy">What we found</h3>
                   <div className="mt-4 space-y-4 text-slate-muted">
                     {result.priorities.map((p) => (
                       <p key={p}>{p}</p>
@@ -178,10 +180,6 @@ export function MiniAudit() {
                 )}
               </div>
 
-              <div className="rounded-3xl bg-mist p-6">
-                <p className="font-semibold text-navy">Want the advanced full audit?</p>
-                <p className="mt-1 text-sm text-slate-muted">We review every page by hand, check the details automated tools miss, and send you a prioritised fix plan. Use the enquiry form below to request it. Checked {new Date(result.checkedAt).toLocaleString()}.</p>
-              </div>
             </div>
           )}
         </div>

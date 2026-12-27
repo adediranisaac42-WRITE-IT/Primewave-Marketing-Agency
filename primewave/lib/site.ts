@@ -21,7 +21,7 @@ export const site = {
     instagram: null as string | null,
     linkedin: null as string | null,
     facebook: null as string | null,
-    fiverr: null as string | null,
+    fiverr: "https://www.fiverr.com/paulshadrack" as string | null,
   },
   markets: ["United Kingdom", "United States", "International"],
 } as const;

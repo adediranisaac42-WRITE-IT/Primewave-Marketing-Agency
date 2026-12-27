@@ -1,5 +1,6 @@
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { site } from "@/lib/site";
 
 const tiers = [
   {
@@ -52,7 +53,7 @@ export function Pricing() {
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-royal">Pricing</p>
           <h2 className="mt-3 text-3xl font-bold text-navy sm:text-4xl">Clear prices, in US dollars.</h2>
-          <p className="mt-4 text-slate-muted">Start with the standard audit, then choose the next step that fits your business.</p>
+          <p className="mt-4 text-slate-muted">Start with the standard audit, then choose the next step that fits your business. To order or ask a question, message us on WhatsApp or Fiverr.</p>
         </div>
         <div className="mt-14 grid items-stretch gap-6 md:grid-cols-3">
           {tiers.map((t) => (
@@ -69,8 +70,13 @@ export function Pricing() {
                   </li>
                 ))}
               </ul>
-              <div className="mt-auto pt-8">
-                <Button href="/contact" variant={t.featured ? "primary" : "ghost"} className="w-full justify-center">{t.cta}</Button>
+              <div className="mt-auto flex flex-col gap-3 pt-8">
+                {site.contact.whatsapp && (
+                  <Button href={`${site.contact.whatsapp}?text=${encodeURIComponent(`Hello PrimeWave, I'd like to ${t.cta.toLowerCase()}.`)}`} variant={t.featured ? "primary" : "ghost"} className="w-full justify-center">{t.cta}</Button>
+                )}
+                {site.social.fiverr && (
+                  <a href={site.social.fiverr} target="_blank" rel="noopener noreferrer" className={`text-center text-sm font-semibold underline ${t.featured ? "text-electric" : "text-royal"}`}>Or order on Fiverr</a>
+                )}
               </div>
             </div>
           ))}
