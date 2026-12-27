@@ -1,5 +1,5 @@
 "use client";
-import { CheckCircle2, Loader2, XCircle } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { useRef, useState } from "react";
 import type { SiteAuditResult } from "@/lib/audit/site";
 import type { SpeedResult } from "@/lib/audit/speed";
@@ -81,7 +81,8 @@ export function MiniAudit() {
   const passed = result?.groups.reduce((n, g) => n + g.checks.filter((c) => c.pass).length, 0) ?? 0;
 
   const pct = total ? Math.round((passed / total) * 100) : 0;
-  const tone = pct >= 80 ? "text-green-600" : pct >= 50 ? "text-amber-500" : "text-red-600";
+  const tone = pct >= 80 ? "text-green-300" : pct >= 50 ? "text-amber-300" : "text-red-300";
+  const speedPassed = speed?.checks.filter((c) => c.pass).length ?? 0;
 
   return (
     <div className="rounded-[2rem] border border-slate-line bg-white p-6 shadow-card sm:p-10">
@@ -117,73 +118,63 @@ export function MiniAudit() {
           {!result && !busy && (
             <div className="flex h-full min-h-[280px] flex-col items-center justify-center rounded-3xl bg-mist p-8 text-center">
               <p className="font-display text-xl font-semibold text-navy">Your results will appear here.</p>
-              <p className="mt-2 max-w-sm text-slate-muted">Fill in the form and we&apos;ll show your score, what&apos;s missing and each area of your site.</p>
+              <p className="mt-2 max-w-sm text-slate-muted">Fill in the form and we&apos;ll show a screenshot of your site, your score and what to fix first.</p>
             </div>
           )}
           {result && (
             <div className="space-y-6">
+              <div className="overflow-hidden rounded-3xl border border-slate-line bg-white">
+                {speed?.screenshot ? (
+                  <img src={speed.screenshot} alt={`Screenshot of ${result.url}`} className="block w-full" />
+                ) : (
+                  <div className="flex aspect-[4/3] items-center justify-center bg-mist text-sm text-slate-muted">
+                    {speedState === "error" ? "The screenshot couldn't be taken." : <span className="flex items-center gap-2"><Loader2 className="h-4 w-4 animate-spin" /> Taking a screenshot of your site…</span>}
+                  </div>
+                )}
+                <p className="break-all px-5 py-3 text-sm text-slate-muted">Your home page: {result.url}</p>
+              </div>
+
               <div className="flex flex-col gap-6 rounded-3xl bg-navy p-8 text-white sm:flex-row sm:items-center">
                 <div className="grid h-32 w-32 shrink-0 place-items-center rounded-full bg-white/10 ring-8 ring-white/10">
-                  <p className={`font-display text-4xl font-bold ${tone === "text-green-600" ? "text-green-300" : tone === "text-amber-500" ? "text-amber-300" : "text-red-300"}`}>{pct}%</p>
+                  <p className={`font-display text-4xl font-bold ${tone}`}>{pct}%</p>
                 </div>
                 <div>
-                  <p className="font-display text-2xl font-bold">{passed} of {total} checks passed</p>
-                  <p className="mt-2 break-all text-white/70">{result.url}</p>
-                  <p className="mt-1 text-sm text-white/60">We checked {result.pagesChecked.length} pages.</p>
+                  <p className="font-display text-2xl font-bold">Your score: {pct}%</p>
+                  <p className="mt-2 text-white/80">{result.summary}</p>
+                  <p className="mt-2 text-sm text-white/60">We checked {result.pagesChecked.length} pages on your site.</p>
                 </div>
               </div>
 
-              {result.missing.length > 0 && (
-                <div className="rounded-3xl border border-red-100 bg-red-50/60 p-6">
-                  <h3 className="text-lg font-bold text-navy">What&apos;s missing ({result.missing.length})</h3>
-                  <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-                    {result.missing.map((m) => (
-                      <li key={m} className="flex gap-2 rounded-2xl bg-white p-3 text-sm text-navy shadow-sm">
-                        <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600" />{m}
-                      </li>
+              {result.priorities.length > 0 && (
+                <div className="rounded-3xl border border-slate-line bg-white p-6 sm:p-8">
+                  <h3 className="text-lg font-bold text-navy">What to fix first</h3>
+                  <div className="mt-4 space-y-4 text-slate-muted">
+                    {result.priorities.map((p) => (
+                      <p key={p}>{p}</p>
                     ))}
-                  </ul>
+                  </div>
                 </div>
               )}
 
-              <div className="grid items-stretch gap-5 md:grid-cols-2">
-                {result.groups.map((g) => {
-                  const gp = g.checks.filter((c) => c.pass).length;
-                  return (
-                    <div key={g.name} className="flex h-full flex-col rounded-3xl border border-slate-line bg-white p-6">
-                      <div className="flex items-center justify-between gap-4">
-                        <h3 className="text-lg font-bold text-navy">{g.name}</h3>
-                        <span className="rounded-full bg-mist px-3 py-1 text-xs font-semibold text-royal">{gp}/{g.checks.length}</span>
-                      </div>
-                      <ul className="mt-5 flex-1 space-y-4">
-                        {g.checks.map((c) => (
-                          <li key={c.label} className="flex gap-3">
-                            {c.pass ? <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-green-600" /> : <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-600" />}
-                            <div><p className="font-semibold text-navy">{c.label}</p><p className="text-sm text-slate-muted">{c.detail}</p></div>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  );
-                })}
+              <div className="rounded-3xl border border-slate-line bg-white p-6 sm:p-8">
+                <h3 className="text-lg font-bold text-navy">How each part of your site did</h3>
+                <div className="mt-4 space-y-3 text-slate-muted">
+                  {result.areas.map((a) => (
+                    <p key={a.name}>
+                      <strong className="text-navy">{a.name}:</strong> {a.passed} of {a.total} checks passed{a.passed === a.total ? ", so this part is in good shape." : "."}
+                    </p>
+                  ))}
+                </div>
               </div>
 
-              <div className="rounded-3xl border border-slate-line bg-white p-6">
-                <div className="flex items-center justify-between gap-4">
-                  <h3 className="text-lg font-bold text-navy">Real speed test (mobile)</h3>
-                  {speed && <span className="rounded-full bg-mist px-3 py-1 text-xs font-semibold text-royal">{speed.checks.filter((c) => c.pass).length}/{speed.checks.length}</span>}
-                </div>
+              <div className="rounded-3xl border border-slate-line bg-white p-6 sm:p-8">
+                <h3 className="text-lg font-bold text-navy">Speed on a phone</h3>
                 {speedState === "loading" && <p className="mt-4 flex items-center gap-2 text-sm text-slate-muted"><Loader2 className="h-4 w-4 animate-spin" /> Running Google&apos;s speed test. This can take up to 40 seconds.</p>}
                 {speedState === "error" && <p role="alert" className="mt-4 text-sm text-red-700">{speedError}</p>}
                 {speed && (
-                  <ul className="mt-5 space-y-4">
-                    {speed.checks.map((c) => (
-                      <li key={c.label} className="flex gap-3">
-                        {c.pass ? <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-green-600" /> : <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-600" />}
-                        <div><p className="font-semibold text-navy">{c.label}</p><p className="text-sm text-slate-muted">{c.detail}</p></div>
-                      </li>
-                    ))}
-                  </ul>
+                  <p className="mt-4 text-slate-muted">
+                    Google&apos;s speed test gave your site a performance score of {speed.scores.performance} out of 100 on a mobile phone. {speedPassed} of {speed.checks.length} speed checks passed. The test measures how quickly the main content appears and how stable the page is while it loads.
+                  </p>
                 )}
               </div>
 

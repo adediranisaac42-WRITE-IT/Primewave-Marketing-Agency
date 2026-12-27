@@ -1,6 +1,6 @@
 import type { AuditCheck } from "./check";
 
-export type SpeedResult = { checks: AuditCheck[]; scores: { performance: number; accessibility: number; bestPractices: number; seo: number } };
+export type SpeedResult = { checks: AuditCheck[]; scores: { performance: number; accessibility: number; bestPractices: number; seo: number }; screenshot: string | null };
 
 const ms = (v: number | null | undefined) => (typeof v === "number" ? Math.round(v) : null);
 
@@ -36,7 +36,8 @@ export async function runSpeedTest(url: string): Promise<SpeedResult | { error: 
       { label: "Best practices score (90+)", pass: scores.bestPractices >= 90, detail: `Best practices score ${scores.bestPractices}/100.` },
       { label: "Search engine basics score (90+)", pass: scores.seo >= 90, detail: `Google's SEO score ${scores.seo}/100.` },
     ];
-    return { checks, scores };
+    const screenshot = (audits["final-screenshot"]?.details?.data as string | undefined) ?? null;
+    return { checks, scores, screenshot };
   } catch {
     return { error: "The speed test took too long or couldn't reach Google. Please try again." };
   } finally {

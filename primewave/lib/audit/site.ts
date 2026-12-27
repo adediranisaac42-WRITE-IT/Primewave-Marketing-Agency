@@ -12,7 +12,60 @@ export type SiteAuditResult = {
   pagesChecked: string[];
   groups: SiteGroup[];
   missing: string[];
+  summary: string;
+  priorities: string[];
+  areas: { name: string; passed: number; total: number }[];
 };
+
+const PLAIN: Record<string, string> = {
+  "Uses HTTPS everywhere": "Make every page load over a secure connection.",
+  "Server response (TTFB)": "Your server is slow to respond, so visitors wait before anything appears.",
+  "Page is compressed": "Turn on page compression so pages download faster.",
+  "Caching is set": "Set up caching so returning visitors don't reload everything.",
+  "HTML size": "Trim the code on your main page so it loads faster on phones.",
+  "Page title (30 to 60 characters)": "Write a clearer page title of 30 to 60 characters that says what you sell.",
+  "Meta description (120 to 160 characters)": "Add a 120 to 160 character description so search results explain your page.",
+  "Exactly one H1 with text": "Use exactly one clear main heading on each page.",
+  "Structured data (JSON-LD)": "Add structured data so search engines and AI tools understand your products.",
+  "Images have width and height": "Give images set sizes so the page doesn't jump while it loads.",
+  "Images lazy-loaded": "Load images only as they come on screen.",
+  "Modern image formats (WebP or AVIF)": "Use WebP or AVIF images to make pages lighter.",
+  "Scripts don't block the page": "Load scripts so they don't hold up the page.",
+  "Third-party scripts kept low": "Remove apps and scripts you don't use, since each one slows the store.",
+  "robots.txt present": "Add a robots.txt file to tell search engines what to index.",
+  "XML sitemap": "Publish a sitemap so search engines can find every page.",
+  "Custom 404 page": "Set up a proper 'page not found' response for broken links.",
+  "AI-readable summary (llms.txt)": "Add an llms.txt file so AI search tools describe your store accurately.",
+  "Cart page": "Make sure the cart page works for every shopper.",
+  "Checkout available": "Make checkout easy to find from the cart.",
+  "Collection or category page": "Create clear collection pages so shoppers can browse.",
+  "Filter or sort options": "Add filters and sorting to your collection pages.",
+  "Navigation menu": "Give the header a clear menu of at least three items.",
+  "Search available": "Add a search option to the header.",
+  "Cart link in header": "Show a cart link in the header.",
+  "Contact details shown": "Show an email or phone number on the home page.",
+  "Social media links": "Link to your social media profiles.",
+  "Reviews or trust signals": "Show reviews or guarantees so new visitors trust you.",
+  "Privacy policy": "Publish and link a privacy policy.",
+  "Terms of service": "Publish and link terms of service.",
+  "Refund or returns policy": "Publish and link a refund or returns policy.",
+  "Shipping policy": "Publish and link a shipping policy.",
+  "Contact page": "Publish a contact page that is easy to find.",
+  "Price shown": "Show a clear price on each product.",
+  "Add-to-cart button": "Make the add-to-cart button easy to see.",
+  "Detailed description (120+ words)": "Write fuller product descriptions that answer shoppers' questions.",
+  "Reviews with rating data": "Show product reviews with ratings.",
+  "Product structured data": "Add product structured data so search results can show price and stock.",
+  "Delivery and returns shown": "Explain delivery and returns on each product page.",
+  "At least 3 product images": "Add at least three product photos from different angles.",
+  "Every image has alt text": "Describe each product image in its alt text.",
+  "Unique page title": "Give each product page its own clear title.",
+};
+
+function plainFor(label: string): string {
+  const bare = label.replace(/^Product \d+: /, "");
+  return PLAIN[bare] ?? PLAIN[label] ?? `Review: ${label.toLowerCase()}.`;
+}
 
 type Fetched = { url: string; status: number; html: string; ms: number; isHtml: boolean; headers: Map<string, string> };
 type Link = { url: URL; text: string };
@@ -303,5 +356,16 @@ export async function runSiteAudit(input: string): Promise<SiteAuditResult | { e
   const groups = [homeGroup, collectionGroup, productGroup, cartGroup, policyGroup, technicalGroup];
   const missing = groups.flatMap((g) => g.checks.filter((c) => !c.pass).map((c) => `${g.name}: ${c.label}`));
   const pagesChecked = [home.url, ...urls.map((u) => u.toString())];
-  return { url: home.url, checkedAt: new Date().toISOString(), pagesChecked, groups, missing };
+  const all = groups.flatMap((g) => g.checks);
+  const passed = all.filter((c) => c.pass).length;
+  const areas = groups.map((g) => ({ name: g.name, passed: g.checks.filter((c) => c.pass).length, total: g.checks.length }));
+  const weakest = [...areas].sort((a, b) => a.passed / a.total - b.passed / b.total).slice(0, 2).map((a) => a.name.toLowerCase());
+  const summary = `Your site passed ${passed} of ${all.length} checks. The biggest gaps are in ${weakest.join(" and ")}.`;
+  const priorities: string[] = [];
+  for (const g of groups) for (const c of g.checks) {
+    if (c.pass) continue;
+    const line = plainFor(c.label);
+    if (!priorities.includes(line)) priorities.push(line);
+  }
+  return { url: home.url, checkedAt: new Date().toISOString(), pagesChecked, groups, missing, summary, priorities: priorities.slice(0, 5), areas };
 }
