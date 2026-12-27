@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { validateContact } from "@/lib/contact-schema";
 import { createServiceClient } from "@/lib/supabase/service";
+import { sendLeadAlert } from "@/lib/notify";
 
 // Best-effort in-memory rate limit (per server instance). For stricter limits use Upstash/Vercel KV.
 const hits = new Map<string, number[]>();
@@ -41,6 +42,7 @@ export async function POST(req: Request) {
       user_agent: req.headers.get("user-agent")?.slice(0, 300) ?? null,
     });
     if (error) throw error;
+    await sendLeadAlert(data);
     return NextResponse.json({ ok: true });
   } catch (e) {
     console.error("[contact] insert failed", e);
