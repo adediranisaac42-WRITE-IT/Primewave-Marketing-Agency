@@ -29,9 +29,13 @@ export default function AuditPage() {
         crumbs={[{ label: "Home", href: "/" }, { label: "Audit" }]}
       />
       <section className="section bg-mist">
+        <div className="container">
+          <Reveal><MiniAudit /></Reveal>
+        </div>
+      </section>
+      <section className="section bg-white">
         <div className="container grid gap-12 lg:grid-cols-[0.75fr_1.25fr]">
           <Reveal className="space-y-6">
-            <MiniAudit />
             <div className="rounded-3xl bg-navy p-8 text-white">
               <h2 className="text-2xl font-bold">What the audit covers</h2>
               <ul className="mt-5 space-y-3 text-white/70">

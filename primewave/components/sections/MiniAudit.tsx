@@ -57,65 +57,100 @@ export function MiniAudit() {
   const total = result?.groups.reduce((n, g) => n + g.checks.length, 0) ?? 0;
   const passed = result?.groups.reduce((n, g) => n + g.checks.filter((c) => c.pass).length, 0) ?? 0;
 
+  const pct = total ? Math.round((passed / total) * 100) : 0;
+  const tone = pct >= 80 ? "text-green-600" : pct >= 50 ? "text-amber-500" : "text-red-600";
+
   return (
-    <div className="rounded-3xl border border-slate-line bg-white p-8">
-      <h2 className="text-2xl font-bold text-navy">Run a free quick audit</h2>
-      <p className="mt-2 text-slate-muted">Enter your details and website address. We&apos;ll check your home page, header, collections, product pages, cart and checkout, and policy pages, then list what&apos;s missing. It&apos;s an automated check and doesn&apos;t replace a full audit.</p>
-      <form onSubmit={run} className="mt-6 grid gap-3">
-        <label className="grid gap-1.5 text-sm font-semibold text-navy">Your name
-          <input type="text" required value={name} onChange={(e) => setName(e.target.value)} autoComplete="name"
-            className="rounded-full border border-slate-line px-5 py-3 font-normal text-navy outline-none focus:border-royal" />
-        </label>
-        <label className="grid gap-1.5 text-sm font-semibold text-navy">Email
-          <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email"
-            className="rounded-full border border-slate-line px-5 py-3 font-normal text-navy outline-none focus:border-royal" />
-        </label>
-        <label className="grid gap-1.5 text-sm font-semibold text-navy">Website address
-          <input id="mini-audit-url" type="text" required value={url} onChange={(e) => setUrl(e.target.value)} placeholder="yourstore.com"
-            className="rounded-full border border-slate-line px-5 py-3 font-normal text-navy outline-none focus:border-royal" />
-        </label>
-        <button type="submit" disabled={busy} className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-royal px-6 py-3 font-semibold text-white disabled:opacity-60">
-          {busy && <Loader2 className="h-4 w-4 animate-spin" />} {busy ? "Checking your site…" : "Run quick audit"}
-        </button>
-      </form>
-      {saveNote && <p className="mt-4 text-sm text-slate-muted">{saveNote}</p>}
-      {busy && <p className="mt-4 text-sm text-slate-muted">This can take up to 30 seconds while we check each page.</p>}
-      {error && <p role="alert" className="mt-4 text-red-700">{error}</p>}
+    <div className="rounded-[2rem] border border-slate-line bg-white p-6 shadow-card sm:p-10">
+      <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
+        <div>
+          <h2 className="text-3xl font-bold text-navy">Run a free quick audit</h2>
+          <p className="mt-3 text-slate-muted">Enter your details and website address. We&apos;ll check your home page, header, collections, product pages, cart and checkout, and policy pages, then show you what&apos;s missing. It&apos;s an automated check and doesn&apos;t replace a full audit.</p>
+          <form onSubmit={run} className="mt-8 grid gap-4">
+            <label className="grid gap-1.5 text-sm font-semibold text-navy">Your name
+              <input type="text" required value={name} onChange={(e) => setName(e.target.value)} autoComplete="name"
+                className="rounded-full border border-slate-line px-5 py-3 font-normal text-navy outline-none focus:border-royal" />
+            </label>
+            <label className="grid gap-1.5 text-sm font-semibold text-navy">Email
+              <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email"
+                className="rounded-full border border-slate-line px-5 py-3 font-normal text-navy outline-none focus:border-royal" />
+            </label>
+            <label className="grid gap-1.5 text-sm font-semibold text-navy">Website address
+              <input id="mini-audit-url" type="text" required value={url} onChange={(e) => setUrl(e.target.value)} placeholder="yourstore.com"
+                className="rounded-full border border-slate-line px-5 py-3 font-normal text-navy outline-none focus:border-royal" />
+            </label>
+            <button type="submit" disabled={busy} className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-royal px-6 py-3.5 font-semibold text-white disabled:opacity-60">
+              {busy && <Loader2 className="h-4 w-4 animate-spin" />} {busy ? "Checking your site…" : "Run quick audit"}
+            </button>
+          </form>
+          {busy && <p className="mt-4 text-sm text-slate-muted">This can take up to 30 seconds while we check each page.</p>}
+          {error && <p role="alert" className="mt-4 text-red-700">{error}</p>}
+          {saveNote && <p className="mt-4 text-sm text-slate-muted">{saveNote}</p>}
+        </div>
 
-      {result && (
-        <div className="mt-8 space-y-8">
-          <div className="rounded-2xl bg-mist p-6">
-            <p className="font-semibold text-navy">{passed} of {total} checks passed for {result.url}</p>
-            <p className="mt-1 text-sm text-slate-muted">We checked {result.pagesChecked.length} pages.</p>
-          </div>
-
-          {result.missing.length > 0 && (
-            <div>
-              <h3 className="text-lg font-bold text-navy">What&apos;s missing</h3>
-              <ul className="mt-3 list-disc space-y-1 pl-5 text-slate-muted">
-                {result.missing.map((m) => <li key={m}>{m}</li>)}
-              </ul>
+        <div className="min-w-0">
+          {!result && !busy && (
+            <div className="flex h-full min-h-[280px] flex-col items-center justify-center rounded-3xl bg-mist p-8 text-center">
+              <p className="font-display text-xl font-semibold text-navy">Your results will appear here.</p>
+              <p className="mt-2 max-w-sm text-slate-muted">Fill in the form and we&apos;ll show your score, what&apos;s missing and each area of your site.</p>
             </div>
           )}
+          {result && (
+            <div className="space-y-6">
+              <div className="flex flex-col gap-6 rounded-3xl bg-navy p-8 text-white sm:flex-row sm:items-center">
+                <div className="grid h-32 w-32 shrink-0 place-items-center rounded-full bg-white/10 ring-8 ring-white/10">
+                  <p className={`font-display text-4xl font-bold ${tone === "text-green-600" ? "text-green-300" : tone === "text-amber-500" ? "text-amber-300" : "text-red-300"}`}>{pct}%</p>
+                </div>
+                <div>
+                  <p className="font-display text-2xl font-bold">{passed} of {total} checks passed</p>
+                  <p className="mt-2 break-all text-white/70">{result.url}</p>
+                  <p className="mt-1 text-sm text-white/60">We checked {result.pagesChecked.length} pages.</p>
+                </div>
+              </div>
 
-          {result.groups.map((g) => (
-            <div key={g.name}>
-              <h3 className="text-lg font-bold text-navy">{g.name}</h3>
-              <ul className="mt-3 space-y-3">
-                {g.checks.map((c) => (
-                  <li key={c.label} className="flex gap-3">
-                    {c.pass ? <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-green-600" /> : <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-600" />}
-                    <div><p className="font-semibold text-navy">{c.label}</p><p className="text-sm text-slate-muted">{c.detail}</p></div>
-                  </li>
-                ))}
-              </ul>
+              {result.missing.length > 0 && (
+                <div className="rounded-3xl border border-red-100 bg-red-50/60 p-6">
+                  <h3 className="text-lg font-bold text-navy">What&apos;s missing ({result.missing.length})</h3>
+                  <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+                    {result.missing.map((m) => (
+                      <li key={m} className="flex gap-2 rounded-2xl bg-white p-3 text-sm text-navy shadow-sm">
+                        <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600" />{m}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              <div className="grid gap-5 md:grid-cols-2">
+                {result.groups.map((g) => {
+                  const gp = g.checks.filter((c) => c.pass).length;
+                  return (
+                    <div key={g.name} className="rounded-3xl border border-slate-line bg-white p-6">
+                      <div className="flex items-center justify-between gap-4">
+                        <h3 className="text-lg font-bold text-navy">{g.name}</h3>
+                        <span className="rounded-full bg-mist px-3 py-1 text-xs font-semibold text-royal">{gp}/{g.checks.length}</span>
+                      </div>
+                      <ul className="mt-4 space-y-3">
+                        {g.checks.map((c) => (
+                          <li key={c.label} className="flex gap-3">
+                            {c.pass ? <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-green-600" /> : <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-600" />}
+                            <div><p className="font-semibold text-navy">{c.label}</p><p className="text-sm text-slate-muted">{c.detail}</p></div>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="rounded-3xl bg-mist p-6">
+                <p className="font-semibold text-navy">Want the full written report with priorities and fixes?</p>
+                <p className="mt-1 text-sm text-slate-muted">Use the enquiry form below and we&apos;ll send it to you. Checked {new Date(result.checkedAt).toLocaleString()}.</p>
+              </div>
             </div>
-          ))}
-
-          <p className="text-sm text-slate-muted">Want the full written report with priorities and fixes? Send an enquiry using the form on this page.</p>
-          <p className="text-xs text-slate-muted">Checked {new Date(result.checkedAt).toLocaleString()}.</p>
+          )}
         </div>
-      )}
+      </div>
     </div>
   );
 }
