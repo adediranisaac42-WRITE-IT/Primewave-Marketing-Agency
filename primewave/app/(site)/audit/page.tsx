@@ -2,6 +2,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { Reveal } from "@/components/motion/Reveal";
 import { MiniAudit } from "@/components/sections/MiniAudit";
+import { Pricing } from "@/components/sections/Pricing";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -33,7 +34,8 @@ export default function AuditPage() {
           <Reveal><MiniAudit /></Reveal>
         </div>
       </section>
-      <section className="section bg-white">
+      <Pricing />
+      <section className="section bg-mist">
         <div className="container grid gap-12 lg:grid-cols-[0.75fr_1.25fr]">
           <Reveal className="space-y-6">
             <div className="rounded-3xl bg-navy p-8 text-white">

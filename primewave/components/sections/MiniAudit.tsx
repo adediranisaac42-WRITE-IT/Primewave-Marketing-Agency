@@ -146,16 +146,16 @@ export function MiniAudit() {
                 </div>
               )}
 
-              <div className="grid gap-5 md:grid-cols-2">
+              <div className="grid items-stretch gap-5 md:grid-cols-2">
                 {result.groups.map((g) => {
                   const gp = g.checks.filter((c) => c.pass).length;
                   return (
-                    <div key={g.name} className="rounded-3xl border border-slate-line bg-white p-6">
+                    <div key={g.name} className="flex h-full flex-col rounded-3xl border border-slate-line bg-white p-6">
                       <div className="flex items-center justify-between gap-4">
                         <h3 className="text-lg font-bold text-navy">{g.name}</h3>
                         <span className="rounded-full bg-mist px-3 py-1 text-xs font-semibold text-royal">{gp}/{g.checks.length}</span>
                       </div>
-                      <ul className="mt-4 space-y-3">
+                      <ul className="mt-5 flex-1 space-y-4">
                         {g.checks.map((c) => (
                           <li key={c.label} className="flex gap-3">
                             {c.pass ? <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-green-600" /> : <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-600" />}
@@ -176,7 +176,7 @@ export function MiniAudit() {
                 {speedState === "loading" && <p className="mt-4 flex items-center gap-2 text-sm text-slate-muted"><Loader2 className="h-4 w-4 animate-spin" /> Running Google&apos;s speed test. This can take up to 40 seconds.</p>}
                 {speedState === "error" && <p role="alert" className="mt-4 text-sm text-red-700">{speedError}</p>}
                 {speed && (
-                  <ul className="mt-4 space-y-3">
+                  <ul className="mt-5 space-y-4">
                     {speed.checks.map((c) => (
                       <li key={c.label} className="flex gap-3">
                         {c.pass ? <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-green-600" /> : <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-600" />}
