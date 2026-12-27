@@ -20,7 +20,6 @@ export function Hero() {
           className="object-cover object-[70%_30%]"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-navy/95 via-navy/70 to-transparent" />
-        <div className="absolute inset-0 bg-grid-faint [background-size:64px_64px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-navy" />
       </div>
 
